@@ -1,213 +1,329 @@
-/* fonts */
-@import url('https://fonts.googleapis.com/css2?family=Roboto&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Roboto+Mono&display=swap');
+/* the font is Computer Modern, the one that LaTeX uses (these files come from KaTeX) */
+@font-face {
+    font-family: "Computer Modern";
+    src: url("fonts/main.woff2") format("woff2");
+    font-display: swap;
+}
+@font-face {
+    font-family: "Computer Modern";
+    font-style: italic;
+    src: url("fonts/main-italic.woff2") format("woff2");
+    font-display: swap;
+}
+@font-face {
+    font-family: "Computer Modern Math";
+    src: url("fonts/math.woff2") format("woff2");
+    font-display: swap;
+}
 
-/* variables */
+/* change the colors here */
 :root {
-    --highlight_col1: #e27474;
+    color-scheme: dark;
 
-    --highlight_col2: #e09865;
-
-    --body-col: #383838;
-
-    --header-footer-col: transparent;
+    --background: #0b0c0f;
+    --card: #13151a;
+    --text: #e9e5da;
+    --text-dim: #c4c0b6;
+    --text-dimmer: #a09d96;
+    --red: #d8574f;
+    --red-light: #f08a80;
 }
 
-/* set defaults for every element */
+
+/* ---------- basics ---------- */
+
 * {
-    font-family: 'Roboto';
+    box-sizing: border-box;
+    min-width: 0;
 }
 
-/* some general css settings */
-.spacer {
-    width: 100%;
-    height: 1em;
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font: 19px/1.55 "Computer Modern", Georgia, serif;
+    overflow-x: clip;
+}
+
+h1, h2, h3 {
+    margin: 0;
+    font-weight: 400;
+    line-height: 1.1;
+}
+
+p {
+    margin: 0;
+    max-width: 33em;
 }
 
 a {
-    text-decoration: underline;
-    color: var(--highlight_col1);
-
-    padding: 0.1em;
-    margin: -0.1em;
+    color: var(--red);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
 }
 a:hover {
-    background: var(--highlight_col1);
-    text-decoration: none;
-    color: #000000;
+    color: var(--red-light);
+}
+a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--red);
+    outline-offset: 4px;
 }
 
-/* standard few settings for body */
-body {
-    margin: 0;
-
-    background: var(--body-col);
-
-    color: #ffffff;
-}
-
-/* header section */
-
-header {
+video {
+    display: block;
     width: 100%;
-    height: fit-content;
-
-    background: var(--header-footer-col);
+    height: auto;
 }
 
-#title {
-    text-align: center;
-    margin: 0;
+.page {
+    width: min(960px, 100% - 48px);
+    margin: auto;
 }
 
-#profile-image {
-    position: relative;
-    
-    left: 50%;
-    transform: translate(-50%, 0);
-
-    width: 15%;
-
-    border-radius: 100%;
+/* fixed behind everything, so it stays in place while the page scrolls */
+#grid {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
 }
 
-#github-contact-container {
-    text-align: center;
-}
-#github-contact {
-    position: relative;
-
-    background-color: var(--highlight_col1);
-    padding: 0.5em;
-    border-radius: 2px;
-
-    font-family: 'Roboto Mono';
-    color: #000000;
-    text-decoration: none;
-
-    animation: github-contact-hover-off 0.2s;
-}
-#github-contact:hover {
-    text-decoration: underline;
-
-    background-color: var(--highlight_col2);
-
-    animation: github-contact-hover-on 0.2s;
-}
-
-/* content section */
-#content {
-    position: relative;
-
-    left: 50%;
-    transform: translate(-50%, 0);
-
-    width: 50%;
-
-    background: var(--header-footer-col);
-
-    padding: 1em;
-}
-#content > p {
-    width: 90%;
-}
-
-#stats-images-container {
+.links {
     display: flex;
-    flex-direction: ltr;
     flex-wrap: wrap;
-    justify-content: space-evenly;
+    justify-content: center;
+    gap: 0 26px;
+    margin-top: 8px;
+}
+.links a {
+    padding: 10px 0;
 }
 
-#cssbattle-link {
+.formula {
+    font-size: 22px;
+    line-height: 1.5;
+}
+.formula i {
+    font-family: "Computer Modern Math", "Computer Modern", serif;
+    font-style: normal;
+}
+.formula sub, .formula sup {
+    font-size: 0.68em;
+    line-height: 0;
+}
+
+
+/* ---------- intro ---------- */
+
+.intro {
+    min-height: 72svh;
+    padding-block: 64px 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     text-align: center;
-
-    font-weight: bold;
+}
+.intro > p {
+    text-wrap: balance; /* no single words on the last line */
+    max-width: 27em;
+    margin-top: 24px;
+    font-size: clamp(20px, 2vw, 23px);
+    line-height: 1.45;
 }
 
-/* footer section */
+.title {
+    display: flex;
+    align-items: center;
+    gap: 0.24em;
+    font-size: clamp(76px, 10vw, 120px); /* the picture gets bigger together with the text */
+}
+.title h1 {
+    font-size: 1em;
+    line-height: 1;
+}
+.title img {
+    display: block;
+    width: auto;
+    height: 1em;
+}
+
+
+/* ---------- projects ---------- */
+
+main {
+    padding-top: clamp(40px, 7vw, 90px);
+}
+main > h2 {
+    margin-bottom: 40px;
+    font-size: clamp(32px, 3.8vw, 44px);
+    text-align: center;
+}
+
+/* pictures are a bit muted, and go back to normal when you hover over them */
+.picture {
+    display: block;
+    overflow: hidden;
+    border-radius: 3px;
+    text-decoration: none;
+}
+.picture video {
+    filter: saturate(0.72) brightness(0.86);
+    transition: filter 0.5s;
+}
+.picture:hover video, .picture:focus-visible video {
+    filter: none;
+}
+
+.big {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: clamp(24px, 4vw, 48px);
+    align-items: center;
+    margin-bottom: clamp(80px, 12vw, 150px);
+}
+.big.flipped .picture {
+    order: 2;
+}
+.big h2 {
+    margin-bottom: 14px;
+    font-size: clamp(36px, 4.2vw, 50px);
+}
+.big p + p {
+    margin-top: 12px;
+}
+.big .formula {
+    margin-block: 16px !important;
+}
+
+.small {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 56px clamp(24px, 4vw, 48px);
+}
+.small .picture {
+    aspect-ratio: 16 / 10;
+}
+.small video {
+    height: 100%;
+    object-fit: cover;
+}
+.small h3 {
+    margin: 16px 0 4px;
+    font-size: 27px;
+}
+.small p {
+    color: var(--text-dim);
+}
+
+/* the two with text instead of a clip */
+.small .code, .small .code:hover {
+    padding: clamp(20px, 3vw, 30px);
+    background: var(--card);
+    color: var(--text);
+    font-size: clamp(20px, 2.1vw, 24px);
+    line-height: 1.55;
+}
+
+/* Brainfuck2, js/brainfuck.js fills this in */
+#brainfuck {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+#brainfuck .program {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.6em;
+}
+#brainfuck .program.long {
+    font-size: 0.82em;
+}
+#brainfuck .program span {
+    opacity: 0.38;
+    transition: opacity 0.2s;
+}
+#brainfuck .program span.done {
+    opacity: 1;
+}
+
+
+/* ---------- the end ---------- */
+
 footer {
-    width: 100%;
-
-    height: fit-content;
-
-    background: var(--header-footer-col);
+    padding-block: clamp(110px, 16vw, 190px) 100px;
+    text-align: center;
+}
+footer h2 {
+    margin-bottom: 14px;
+    font-size: clamp(38px, 5.4vw, 64px);
+}
+footer p {
+    margin: auto;
+}
+footer .tiny {
+    margin-top: 56px;
+    color: var(--text-dimmer);
+    font-size: 15px;
 }
 
-#footer-text-container {
+.island {
     display: flex;
-    flex-direction: ltr;
-    flex-wrap: wrap;
-    justify-content: space-evenly;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 56px;
 }
-#footer-text-container > * {
-    margin: 0;
+#island {
+    display: block;
+    width: 290px;
+    height: 260px;
+    margin-block: -14px -6px;
+    cursor: crosshair;
+    touch-action: pan-y;
+    filter: saturate(0.5) brightness(0.86); /* makes the textures less bright */
+}
+.island div {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+.island button {
+    min-height: 44px;
+    padding: 10px;
+    border: 0;
+    background: none;
+    color: var(--text-dimmer);
+    font: 16px "Computer Modern", Georgia, serif;
+    cursor: pointer;
+}
+.island button[aria-pressed="true"] {
+    color: var(--text);
+    text-decoration: underline;
+    text-decoration-color: var(--red);
+    text-underline-offset: 0.35em;
 }
 
-#name-copyright > span {
-    color: var(--highlight_col1);
-}
 
-/* keyframes */
-@keyframes github-contact-hover-on {
-    from {
-        background-color: var(--highlight_col1);
+/* ---------- smaller screens ---------- */
+
+@media (max-width: 760px) {
+    .big {
+        grid-template-columns: minmax(0, 1fr);
     }
-    to {
-        background-color: var(--highlight_col2);
+    .big.flipped .picture {
+        order: 0;
     }
 }
-@keyframes github-contact-hover-off {
-    from {
-        background-color: var(--highlight_col2);
-    }
-    to {
-        background-color: var(--highlight_col1);
+@media (max-width: 560px) {
+    .small {
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 
-/* mobile porting */
-@media screen and (orientation: portrait) {
-    /* center align all h2s */
-    h2 {
-        text-align: center;
-    }
-
-    /* slightly increase spacer size */
-    .spacer {
-        height: 1.5em;
-    }
-
-    /* increase profile image size */
-    #profile-image {
-        width: 50%;
-    }
-
-    /* increase width of content */
-    #content {
-        width: 80%;
-    }
-
-    /* reduce size of stat images to fit screen and increase bottom margin by a bit */
-    #stats-images-container > * {
-        width: 90vw;
-        max-width: 400px;
-
-        margin-bottom: 1em;
-    }
-
-    /* auto-wrap footer */
-    #footer-text-container {
-        flex-direction: column;
-    }
-
-    /* center align footer text */
-    #footer-text-container {
-        text-align: center;
-    }
-
-    /* slightly increase the footer's page-repository-link's bottom margin to create a bit of spacing between it and the copyright */
-    #page-repository-link {
-        margin-bottom: 0.5em;
+/* for people who turned off animations on their computer */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
     }
 }

@@ -1,161 +1,169 @@
 <!DOCTYPE html>
-
 <html lang="en">
-    <!-- metadata -->
-    <head>
-        <!-- title -->
-        <title>Notmax6677</title>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
-        <!-- favicon -->
-        <link rel="icon" type="image/x-icon" href="https://avatars.githubusercontent.com/u/70626784?v=4">
+    <title>max</title>
+    <meta name="description" content="hi, i'm max. i study mechanical engineering, on the side i make games, physics toys and programming languages nobody asked for">
+    <!-- the small picture in the browser tab -->
+    <link rel="icon" href="media/beherit.gif">
 
-        <!-- charset -->
-        <meta charset="utf-8">
+    <!-- what shows up when someone sends the link in a chat -->
+    <meta property="og:title" content="max">
+    <meta property="og:description" content="games, physics toys and programming languages nobody asked for">
+    <meta property="og:image" content="https://notmax6677.github.io/media/preview.jpg">
+    <meta property="og:url" content="https://notmax6677.github.io/">
+    <meta name="twitter:card" content="summary_large_image">
 
-        <!-- viewport settings -->
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-        <!-- description -->
-        <meta name="description" content="Notmax6677's personal web page.">
+<!-- the grid behind everything (js/grid.js) -->
+<canvas id="grid" aria-hidden="true"></canvas>
 
-        <!-- CSS -->
-        <link rel="stylesheet" type="text/css" href="./style.css">
-    </head>
+<div class="page">
 
-    <!-- html body -->
-    <body>
-
-        <!-- header -->
-        <header>
-            <!-- spacer -->
-            <div class="spacer"></div>
-
-            <!-- title -->
-            <h1 id="title">Notmax6677</h1>
-
-            <!-- spacer -->
-            <div class="spacer"></div>
-
-            <!-- pfp -->
-            <img id="profile-image" src="https://avatars.githubusercontent.com/u/70626784?v=4" alt="Profile Image"/>
-
-            <!-- spacer -->
-            <div class="spacer"></div>
-
-            <p id="github-contact-container">
-                <!-- github contact -->
-                <a id="github-contact" href="https://github.com/notmax6677" target="_blank">Follow me on Github</a>        
-            </p>
-
-            <!-- spacer -->
-            <div class="spacer"></div>
-        </header>
-
-        <!-- spacer -->
-        <div class="spacer"></div>
-
-        <!-- main content -->
-        <div id="content">
-            <!-- about me -->
-            <h2 id="about-title">About Me</h2>
-            <!-- some text -->
-            <p>
-                Hey, my name is Max, I'm 16 and a hobbyist programmer who would consider himself at about an upper-intermediate level.
-                I consider myself familiar with many different fields or subtopics as I tend to be curious and experiment/learn with new things often.
-                As of writing this, I am beginning year 12, which is also my first year of International A-Levels, for which I am choosing to study Computer Science, Physics, and Maths!
-            </p>
-
-            <!-- statistics -->
-            <h2 id="stats-title">My Statistics</h2>
-            <!-- stats images -->
-            <div id="stats-images-container">
-                <img src="https://raw.githubusercontent.com/notmax6677/github-stats/master/generated/overview.svg#gh-dark-mode-only" alt="Github Statistics 1">
-                <img src="https://raw.githubusercontent.com/notmax6677/github-stats/master/generated/languages.svg#gh-dark-mode-only" alt="Github Statistics 2">    
-            </div>
-            <!-- link to cssbattle account (wrapped in paragraph so some styling works) -->
-            <p id="cssbattle-link">
-                <a href="https://cssbattle.dev/player/m6677" target="_blank">Top 1000th position on CSSBATTLE</a>
-            </p>
-
-            <!-- projects -->
-            <h2 id="stats-title">My Projects</h2>
-            <!-- even more text lol -->
-            <p>
-                <a href="https://rollingrhino.org" target="_blank">rollingrhino.org</a> - (Now discontinued) Rolling Rhino Remix's official website.
-
-                <br>
-                <br>
-
-                <a href="https://notmax6677.github.io/console6677" target="_blank">console6677</a> - A terminal-style website written in Javascript and SolidJS.
-                
-                <br>
-                <br>
-            
-                <a href="https://github.com/notmax6677/Brainfuck2" target="_blank">Brainfuck2</a> and <a href="https://github.com/notmax6677/Brainfuck2-encrypt" target="_blank">Brainfuck2-encrypt</a> - An esoteric joke programming language created from scratch with Golang.
-            
-                <br>
-                <br>
-
-                <a href="https://github.com/notmax6677/T.O.P.S" target="_blank">T.O.P.S</a> - Physics Simulation Utilizing Verlet Integration.
-
-                <br>
-                <br>
-
-                <a href="https://github.com/notmax6677/Perlin-World" target="_blank">Perlin World</a> - Perlin-Noise based OpenGL program that depicts a primitive Minecraft-like world map.
-
-                <br>
-                <br>
-
-                <a href="https://github.com/notmax6677/to-hell-and-back" target="_blank">To Hell And Back</a> - Short runner game built on Godot for the Godot Wild Jam #45.
-
-                <br>
-                <br>
-               
-                <a href="https://github.com/notmax6677/pine-script" target="_blank">pine-script</a> - A simple markdown language that loads and converts primitive type objects into Golang variables.
-            
-                <br>
-                <br>
-
-                <a href="https://github.com/notmax6677/glow.sh" target="_blank">glow.sh</a> - Brightness management shell script based on Xrandr.
-
-                <br>
-                <br>
-
-                <a href="https://github.com/notmax6677/net.sh" target="_blank">net.sh</a> - A wifi management shell script meant to be used from a terminal.
-            
-                <br>
-                <br>
-
-                And this web page I guess lol
-            </p>
+    <!-- ========== intro ========== -->
+    <header class="intro">
+        <div class="title">
+            <h1>max</h1>
+            <!-- shows a still picture for people who turned off animations -->
+            <picture>
+                <source srcset="media/beherit.png" media="(prefers-reduced-motion: reduce)">
+                <img src="media/beherit.gif" width="270" height="300" alt="">
+            </picture>
         </div>
 
-        <!-- spacer -->
-        <div class="spacer"></div>
+        <p>i study mechanical engineering, and on the side i make games, physics toys and programming languages nobody asked for</p>
 
-        <!-- footer -->
-        <footer>
-            <!-- spacer -->
-            <div class="spacer"></div>
+        <nav class="links" aria-label="links">
+            <a href="https://github.com/notmax6677">github</a>
+            <a href="https://notmax6677.itch.io/">itch.io</a>
+            <a href="https://notmax6677.github.io/console6677/">console6677</a>
+            <a href="mailto:max.meln1210@gmail.com">email</a>
+        </nav>
+    </header>
 
-            <!-- container for all footer text -->
-            <div id="footer-text-container">
-                <!-- link to this website's gh repo -->
-                <a id="page-repository-link" href="https://github.com/notmax6677/notmax6677.github.io" target="_blank">View this page's Github repository</a>
+    <main>
 
-                <!-- name tag & copyright thing -->
-                <p id="name-copyright">
-                    &copy
-                    <span> | </span>
-                    Notmax6677
-                    <span> | </span>
-                    2024
-                </p>
+        <!-- ========== big projects ========== -->
+        <section class="big">
+            <a class="picture" href="https://github.com/notmax6677/mc_clone">
+                <video src="media/mc.mp4" poster="media/mc.jpg" width="720" height="720" muted loop playsinline
+                       aria-label="clips of mc_clone: flying over hills, digging, building, going underwater and wireframe mode"></video>
+            </a>
+            <div>
+                <h2>mc_clone</h2>
+                <p>a minecraft clone written from scratch in C and OpenGL</p>
+                <p class="formula">100 · 32<sup>3</sup> = 3,276,800 <span>blocks</span></p>
+                <p>every world is random, and you can dig up all of it. there's fog, day and night, and water that rises when the moon is out. i drew the textures myself, in case you couldn't tell</p>
+                <p><a href="https://github.com/notmax6677/mc_clone">see how it works</a></p>
             </div>
+        </section>
 
-            <!-- spacer -->
-            <div class="spacer"></div>
-        </footer>
-        
-    </body>
+        <!-- "flipped" puts the picture on the right -->
+        <section class="big flipped">
+            <a class="picture" href="https://github.com/notmax6677/T.O.P.S">
+                <video src="media/tops.mp4" poster="media/tops.jpg" width="640" height="640" muted loop playsinline
+                       aria-label="T.O.P.S: linked particles swinging and bouncing"></video>
+            </a>
+            <div>
+                <h2>T.O.P.S</h2>
+                <p>totally original particle simulation. link particles into ropes, boxes and pendulums, then ruin them with gravity</p>
+                <p class="formula"><i>x</i><sub><i>n</i>+1</sub> = <i>x</i><sub><i>n</i></sub> + <i>v</i><sub><i>n</i></sub>Δ<i>t</i> + ½<i>a</i><sub><i>n</i></sub>Δ<i>t</i>²</p>
+                <p>it's called Verlet integration, and it's how everything moves. half the physics was wrong for two years. it's fixed now</p>
+                <p><a href="https://github.com/notmax6677/T.O.P.S">play with it</a></p>
+            </div>
+        </section>
+
+        <!-- ========== smaller projects ========== -->
+        <h2>smaller things</h2>
+
+        <div class="small">
+
+            <article>
+                <a class="picture" href="https://github.com/notmax6677/Perlin-World" tabindex="-1" aria-hidden="true">
+                    <video src="media/perlin.mp4" poster="media/perlin.jpg" muted loop playsinline></video>
+                </a>
+                <h3><a href="https://github.com/notmax6677/Perlin-World">Perlin World</a></h3>
+                <p>press space to get a new map. i made this to work out how noise works before starting mc_clone</p>
+            </article>
+
+            <article>
+                <a class="picture" href="https://github.com/notmax6677/OpenGL-Sorting-Algorithm" tabindex="-1" aria-hidden="true">
+                    <video src="media/sort.mp4" poster="media/sort.jpg" muted loop playsinline></video>
+                </a>
+                <h3><a href="https://github.com/notmax6677/OpenGL-Sorting-Algorithm">sorting visualiser</a></h3>
+                <p>bubble sort, one step per frame. slow on purpose but cool</p>
+            </article>
+
+            <article>
+                <a class="picture" href="https://notmax6677.itch.io/to-hell-and-back" tabindex="-1" aria-hidden="true">
+                    <video src="media/hell.mp4" poster="media/hell.jpg" muted loop playsinline></video>
+                </a>
+                <h3><a href="https://notmax6677.itch.io/to-hell-and-back">to hell and back</a></h3>
+                <p>jump between heaven and hell through portals. made solo for Godot Wild Jam #45, playable in the browser</p>
+            </article>
+
+            <article>
+                <a class="picture" href="https://notmax6677.github.io/console6677/" tabindex="-1" aria-hidden="true">
+                    <video src="media/console.mp4" poster="media/console.jpg" muted loop playsinline></video>
+                </a>
+                <h3><a href="https://notmax6677.github.io/console6677/">console6677</a></h3>
+                <p>a website that behaves like a terminal. type help and see what happens</p>
+            </article>
+
+            <article>
+                <!-- the programs that run in here are in js/brainfuck.js -->
+                <a class="picture code" id="brainfuck" href="https://github.com/notmax6677/Brainfuck2" tabindex="-1" aria-hidden="true"></a>
+                <h3><a href="https://github.com/notmax6677/Brainfuck2">Brainfuck2</a></h3>
+                <p>a programming language that's worse on purpose. you write everything in binary</p>
+            </article>
+
+            <article>
+                <a class="picture code" href="https://github.com/notmax6677/pine-config" tabindex="-1" aria-hidden="true">
+                    var:num:Gravity:-9.81;<br>
+                    var:num:Friction:0.4;<br>
+                    var:num:Bounce:0.5;
+                </a>
+                <h3><a href="https://github.com/notmax6677/pine-config">pine-config</a></h3>
+                <p>a tiny config language for go. load, change, and save your values without rebuilding anything</p>
+            </article>
+
+        </div>
+
+    </main>
+
+    <!-- ========== the end ========== -->
+    <footer>
+        <h2>that's everything ∎</h2>
+        <p>new stuff goes on github when it works, and sometimes when it doesn't</p>
+        <nav class="links" aria-label="links again">
+            <a href="https://github.com/notmax6677">github</a>
+            <a href="mailto:max.meln1210@gmail.com">max.meln1210@gmail.com</a>
+        </nav>
+
+        <!-- a little island to play with (js/island.js) -->
+        <aside class="island" aria-label="a small block island">
+            <canvas id="island" aria-label="a small block island you can turn, dig and build on"></canvas>
+            <div>
+                <button id="dig" aria-pressed="true">dig</button>
+                <button id="build" aria-pressed="false">build</button>
+            </div>
+        </aside>
+
+        <p class="tiny">© 2027 max · credits to claude for the fancy effects</p>
+    </footer>
+
+</div>
+
+<script src="js/three.min.js"></script>
+<script src="js/helpers.js"></script>
+<script src="js/grid.js"></script>
+<script src="js/island.js"></script>
+<script src="js/brainfuck.js"></script>
+<script src="js/main.js"></script>
+</body>
 </html>
